@@ -1,3 +1,5 @@
+import './Tag.css'
+
 export type colors = 'orange' | 'blue' | 'grey'
 
 export interface tagsProps {

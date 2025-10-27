@@ -1,0 +1,42 @@
+/* Styles for individual tag pills */
+.tag {
+  display: inline-block;
+  position: relative;
+  background: #ffffff;
+  padding: 12px 22px;
+  margin: 10px 12px;
+  border-radius: 2px;
+  font-weight: 700;
+  color: #444b52;
+  box-shadow: 0 1px 0 rgba(16,24,32,0.03);
+  font-size: 18px;
+}
+
+.tag::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 52%;
+  border-radius: 2px;
+  background: #d2d8e0;
+}
+
+.tag--orange::before {
+  background: #f59e2e; /* warm orange */
+}
+
+.tag--blue::before {
+  background: #1ea7e1; /* bright blue */
+}
+
+.tag--grey::before {
+  background: #cfd8e3; /* subtle grey */
+}
+
+/* make tags wrap nicely */
+.tag:first-child {
+  margin-left: 0;
+}

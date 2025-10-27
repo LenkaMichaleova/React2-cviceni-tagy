@@ -1,5 +1,6 @@
 import React, { useState } from "react"
 import { Tag, type tagsProps } from "./Tag"
+import './TagCloud.css'
 
 export function TagCloud () {
   const [tags, setTags] = useState<tagsProps[]>([])
@@ -17,7 +18,8 @@ export function TagCloud () {
     })
   }
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {    setTemporary({...temporary, [e.target.name]: e.target.value})
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    setTemporary({...temporary, [e.target.name]: e.target.value})
   }
 
   const handleClick = () => {
@@ -25,25 +27,64 @@ export function TagCloud () {
   }
 
   return (
-    <>
-      <form onSubmit={handleSubmit}>
-        <label>
-          <h2> Zadej tag: </h2>
-          <input type="text" name="name" value={temporary.name} onChange={handleChange}/>
+    <div className="tagcloud-card">
+      <header className="tagcloud-header">
+        <div className="tagcloud-icon">☁️</div>
+        <h2 className="tagcloud-title">tag cloud</h2>
+      </header>
+
+      <form className="tagcloud-form" onSubmit={handleSubmit}>
+        <label className="form-group">
+          <span className="form-label">Zadej tag</span>
+          <input 
+            className="form-input" 
+            type="text" 
+            name="name" 
+            value={temporary.name} 
+            onChange={handleChange}
+          />
         </label>
-        <label>
-          <h2> Vyber barvu: </h2>
-          <select name="color" value={temporary.color} onChange={handleChange}>
+
+        <label className="form-group">
+          <span className="form-label">Vyber barvu</span>
+          <select 
+            className="form-input" 
+            name="color" 
+            value={temporary.color} 
+            onChange={handleChange}
+          >
             <option value="orange">Oranžová</option>
             <option value="blue">Modrá</option>
             <option value="grey">Šedá</option>
           </select>
         </label>
-        <button type="submit">Přidat</button>
-        <button onClick={handleClick}>Odstranit první tag</button>
+
+        <div className="form-actions">
+          <button 
+            className="btn btn-primary" 
+            type="submit"
+          >
+            Přidat
+          </button>
+          <button 
+            className="btn btn-secondary" 
+            type="button" 
+            onClick={handleClick}
+          >
+            Odstranit první tag
+          </button>
+        </div>
       </form>
 
-      {tags.map(tag => <Tag key={tag.name} name={tag.name} color={tag.color}/>)}
-    </>
+      <div className="tagcloud-list">
+        {tags.map(tag => 
+          <Tag 
+            key={tag.name + tag.color + Math.random()} 
+            name={tag.name} 
+            color={tag.color}
+          />
+        )}
+      </div>
+    </div>
   )
 }
